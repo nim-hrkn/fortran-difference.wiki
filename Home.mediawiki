@@ -1,17 +1,18 @@
 Welcome to the fortran-difference wiki!
-<pre>
-  function foo(i) result(val)
-    implicit none
-    integer:: i
-    integer,allocatable :: val(:)
-    allocate(val(i))
-    val=100
-  end function foo
 
-  integer,allocatable:: iv(:)
-</pre>
+<h1>allocated arrayの処理がcompilerにより異なる。</h1>
+
+<h2>例１</h2>
 <pre>
-  iv=foo(7)
-  iv(:)=foo(7)
+  integer,allocatable:: iv(:),iv2(:)
+  allocate(iv2(10)) 
+  iv=iv2
 </pre>
 の動作がfortranにより異なる。
+<h2>例２</h2>
+<pre>
+  integer,allocatable:: iv(:),iv2(:)
+  allocate(iv(20),iv2(10)) 
+  iv(:)=iv2
+</pre>
+動作もまた異なる。
