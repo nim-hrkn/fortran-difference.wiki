@@ -1,5 +1,5 @@
 Welcome to the fortran-difference wiki!
-
+<pre>
   function foo(i) result(val)
     implicit none
     integer:: i
@@ -9,6 +9,9 @@ Welcome to the fortran-difference wiki!
   end function foo
 
   integer,allocatable:: iv(:)
+</pre>
+<pre>
   iv=foo(7)
-
+  iv(:)=foo(7)
+</pre>
 の動作がfortranにより異なる。
